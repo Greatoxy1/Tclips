@@ -156,7 +156,7 @@ export default function App() {
                 <div className="mt-3 w-full">
                   <iframe
                     className="w-full h-64 rounded-lg"
-                    src={`https://www.youtube.com/embed/${openTrailer}`}
+                    src={`https://www.youtube.com/embed/${openTrailer.key}`}
                     title="Movie Trailer"
                     allowFullScreen
                   ></iframe>
