@@ -61,13 +61,10 @@ export default function App() {
 
   async function fetchTrailer(movieId) {
     try {
-      const res = await fetch(
-        `https://api.themoviedb.org/3/movie/${movieId}/videos`,
-        {
-          headers: {
-            Authorization: `Bearer ${TMDB_TOKEN}`,
-            "Content-Type": "application/json;charset=utf-8",
-          },
+      const res = await fetch("https://api.themoviedb.org/3/movie/popular?page=1", {
+  headers: {
+    Authorization: `Bearer ${import.meta.env.VITE_TMDB_API_KEY}`,
+  },
         }
       );
       const data = await res.json();
