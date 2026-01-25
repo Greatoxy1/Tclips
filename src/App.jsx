@@ -10,7 +10,7 @@ export default function App() {
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [openTrailer, setOpenTrailer] = useState(null); // store active trailer YouTube key
+  const [openTrailer, setOpenTrailer] = useState(null); 
 
   useEffect(() => {
     fetchMovies();
