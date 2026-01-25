@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  VITE_TMDB_TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxMTJkY2U0ODRlNDQ3NmYxMTgwMGUxMjRhMDY1NjY2NiIsIm5iZiI6MTc1MTI3ODkxOC4yNDgsInN1YiI6IjY4NjI2NTQ2ZGE3YTFkOGNiYTIyOWEyOCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.Ibm1cp8D5qr2QhmdLW2-NEbOprGdwL8lh7bPZScKBlQ"
+  VITE_YOUTUBE_KEY = "AIzaSyC2qYMa12jGfhA9APw-eYjOrt9AyGtaXlo"
