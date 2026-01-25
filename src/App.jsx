@@ -64,6 +64,7 @@ export default function App() {
       const res = await fetch("https://api.themoviedb.org/3/movie/popular?page=1", {
   headers: {
     Authorization: `Bearer ${import.meta.env.VITE_TMDB_API_KEY}`,
+    "Content-Type": "application/json",
   },
         }
       );
