@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const TMDB_TOKEN = import.meta.env.VITE_TMDB_TOKEN;
-const YOUTUBE_KEY = import.meta.env.VITE_YOUTUBE_KEY;
+const YOUTUBE_KEY = import.meta.env.VITE_YOUTUBE_API_KEY;
 
 export default function App() {
   const [movies, setMovies] = useState([]);
@@ -26,11 +26,14 @@ export default function App() {
       : `https://api.themoviedb.org/3/movie/popular?page=${pageNum}`;
 
     try {
+      console.log("ENV CHECK", import.meta.env);
+
       const res = await fetch(url, {
         headers: {
           Authorization: `Bearer ${TMDB_TOKEN}`,
           "Content-Type": "application/json;charset=utf-8",
         },
+        
       });
       if (!res.ok) throw new Error(`Failed to fetch movies (${res.status})`);
 
@@ -61,11 +64,13 @@ export default function App() {
 
   async function fetchTrailer(movieId) {
     try {
-      const res = await fetch("https://api.themoviedb.org/3/movie/popular?page=1", {
-  headers: {
-    Authorization: `Bearer ${import.meta.env.VITE_TMDB_API_KEY}`,
-    "Content-Type": "application/json",
-  },
+      const res = await fetch(
+        `https://api.themoviedb.org/3/movie/${movieId}/videos`,
+        {
+          headers: {
+            Authorization: `Bearer ${TMDB_TOKEN}`,
+            "Content-Type": "application/json;charset=utf-8",
+          },
         }
       );
       const data = await res.json();
@@ -154,7 +159,7 @@ export default function App() {
                 <div className="mt-3 w-full">
                   <iframe
                     className="w-full h-64 rounded-lg"
-                    src={`https://www.youtube.com/embed/${openTrailer.key}`}
+                    src={`https://www.youtube.com/embed/${openTrailer}`}
                     title="Movie Trailer"
                     allowFullScreen
                   ></iframe>
